@@ -113,6 +113,24 @@ export const PROJECTS: Project[] = [
             { label: "Roles", value: "3 (Lawyer/User/Admin)" },
         ],
     },
+    {
+        id: "applymate",
+        title: "ApplyMate",
+        description: "Subscription-based job application delegation platform for Indian job seekers.",
+        challenge:
+            "Job seekers in India spend hours manually applying to roles with little to show for it, and need a trustworthy way to hand off applications with transparent payment and refund handling.",
+        solution:
+            "Built a subscription-based platform that applies to jobs on the user's behalf, with Razorpay-backed payments and refunds, OTP-based auth, an admin panel for application tracking, and a hackathon discovery feature.",
+        techStack: [
+            "React",
+            "Node.js",
+            "Supabase",
+            "PostgreSQL",
+            "Razorpay",
+        ],
+        github: "https://github.com/Ramasaikiran/applymate",
+        liveUrl: "https://applymate.in/",
+    },
 ];
 
 /**

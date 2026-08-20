@@ -23,6 +23,7 @@ const CATEGORY_MAP: Record<string, TechCategory> = {
     "REST APIs": "Backend",
     Express: "Backend",
     FastAPI: "Backend",
+    Razorpay: "Backend",
 
     // Database
     SQL: "Database",
