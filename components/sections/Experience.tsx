@@ -1,50 +1,37 @@
-"use client";
+import Section from "@/components/ui/Section";
+import { EDUCATION, EXPERIENCE } from "@/lib/constants";
 
-import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
-import FloatingCard from "@/components/ui/FloatingCard";
-import { EXPERIENCE } from "@/lib/constants";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
+const rowStyle = "grid gap-x-10 gap-y-1 border-t border-line py-8 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr]";
 
 export default function Experience() {
     return (
-        <section id="experience" className="relative z-10 px-4 py-20">
-            <div className="mx-auto max-w-6xl">
-                <motion.div
-                    initial="initial"
-                    whileInView="animate"
-                    viewport={{ once: true }}
-                    variants={staggerContainer}
-                >
-                    <motion.h2
-                        variants={fadeInUp}
-                        className="mb-12 flex items-center justify-center gap-3 text-center text-4xl font-bold text-gray-900 sm:text-5xl"
-                    >
-                        <Briefcase className="text-purple-600" size={40} />
-                        Work Experience
-                    </motion.h2>
-
-                    <div className="mx-auto max-w-3xl space-y-6">
-                        {EXPERIENCE.map((job) => (
-                            <motion.div key={job.id} variants={fadeInUp}>
-                                <FloatingCard enableHover={true} className="bg-white/50 backdrop-blur-sm border-purple-100">
-                                    <h3 className="mb-1 text-xl font-bold text-gray-900">
-                                        {job.role}
-                                    </h3>
-                                    <p className="mb-3 text-sm font-semibold text-purple-600">
-                                        {job.company} • {job.duration}
-                                    </p>
-                                    <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-600">
-                                        {job.bullets.map((bullet) => (
-                                            <li key={bullet}>{bullet}</li>
-                                        ))}
-                                    </ul>
-                                </FloatingCard>
-                            </motion.div>
-                        ))}
+        <Section id="experience" title="Experience and education">
+            <ol>
+                {EXPERIENCE.map((job) => (
+                    <li key={job.id} className={rowStyle}>
+                        <p className="font-display text-[15px] font-medium text-moss sm:pt-2">{job.duration}</p>
+                        <div>
+                            <h3 className="font-display text-2xl font-bold tracking-tight">
+                                {job.role}, {job.company}
+                            </h3>
+                            <ul className="mt-3 max-w-[62ch] list-disc space-y-2 pl-5 marker:text-moss">
+                                {job.bullets.map((bullet) => (
+                                    <li key={bullet}>{bullet}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </li>
+                ))}
+                <li className={rowStyle}>
+                    <p className="font-display text-[15px] font-medium text-moss sm:pt-2">{EDUCATION.period}</p>
+                    <div>
+                        <h3 className="font-display text-2xl font-bold tracking-tight">{EDUCATION.school}</h3>
+                        <p className="mt-2">
+                            {EDUCATION.degree}. {EDUCATION.detail}.
+                        </p>
                     </div>
-                </motion.div>
-            </div>
-        </section>
+                </li>
+            </ol>
+        </Section>
     );
 }

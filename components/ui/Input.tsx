@@ -1,39 +1,37 @@
-"use client";
-
-import { InputHTMLAttributes, forwardRef } from "react";
+import { InputHTMLAttributes, forwardRef, useId } from "react";
 import { cn } from "@/lib/utils";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+    label: string;
     error?: string;
-    label?: string;
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
     ({ className, error, label, id, ...props }, ref) => {
+        const autoId = useId();
+        const inputId = id ?? autoId;
+        const errorId = `${inputId}-error`;
+
         return (
             <div className="w-full">
-                {label && (
-                    <label
-                        htmlFor={id}
-                        className="mb-2 block text-sm font-medium text-gray-700"
-                    >
-                        {label}
-                    </label>
-                )}
+                <label htmlFor={inputId} className="mb-1.5 block font-display text-sm font-medium">
+                    {label}
+                </label>
                 <input
-                    id={id}
+                    id={inputId}
                     ref={ref}
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby={error ? errorId : undefined}
                     className={cn(
-                        "w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400",
-                        "focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50",
-                        "transition-all duration-200",
-                        error && "border-red-500 focus:border-red-500 focus:ring-red-500/50",
+                        "w-full rounded-sm border-2 border-pine bg-transparent px-4 py-3 text-pine placeholder:text-moss/70",
+                        "transition-colors duration-150 focus:bg-white/50",
+                        error && "border-red-700",
                         className
                     )}
                     {...props}
                 />
                 {error && (
-                    <p className="mt-1 text-sm text-red-600" role="alert">
+                    <p id={errorId} className="mt-1.5 font-display text-sm text-red-800" role="alert">
                         {error}
                     </p>
                 )}

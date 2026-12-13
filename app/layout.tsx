@@ -1,106 +1,80 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/newsreader";
 import "./globals.css";
-import { PERSONAL_INFO } from "@/lib/constants";
+import { PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/constants";
+import { SITE_URL } from "@/lib/site";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
+const pageTitle = `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`;
 
 export const metadata: Metadata = {
-  title: `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`,
-  description: PERSONAL_INFO.bio,
-  keywords: [
-    "Full-Stack Developer",
-    "Software Engineer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "Spring Boot",
-    "Java",
-    "MAANG",
-  ],
-  authors: [{ name: PERSONAL_INFO.name, url: "https://ramasaikiran.github.io/portfolio/" }],
-  creator: PERSONAL_INFO.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://ramasaikiran.com",
-    siteName: `${PERSONAL_INFO.name} Portfolio`,
-    title: `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`,
+    metadataBase: new URL(SITE_URL),
+    title: pageTitle,
     description: PERSONAL_INFO.bio,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${PERSONAL_INFO.name} Portfolio`,
-      },
+    keywords: [
+        "Full-Stack Developer",
+        "Software Engineer",
+        "AI Engineer",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Spring Boot",
+        "Java",
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`,
-    description: PERSONAL_INFO.bio,
-    images: ["/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+    authors: [{ name: PERSONAL_INFO.name, url: SITE_URL }],
+    creator: PERSONAL_INFO.name,
+    alternates: { canonical: "/" },
+    openGraph: {
+        type: "website",
+        locale: "en_US",
+        url: SITE_URL,
+        siteName: `${PERSONAL_INFO.name} Portfolio`,
+        title: pageTitle,
+        description: PERSONAL_INFO.bio,
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: pageTitle,
+        description: PERSONAL_INFO.bio,
+    },
+    robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+    themeColor: "#e6ece8",
+};
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: PERSONAL_INFO.name,
+    jobTitle: PERSONAL_INFO.title,
+    url: SITE_URL,
+    email: PERSONAL_INFO.email,
+    address: { "@type": "PostalAddress", addressLocality: PERSONAL_INFO.location },
+    sameAs: SOCIAL_LINKS.filter((link) => link.url.startsWith("http")).map((link) => link.url),
 };
 
 export default function RootLayout({
-  children,
+    children,
 }: Readonly<{
-  children: React.ReactNode;
+    children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="theme-color" content="#7c3aed" />
-      </head>
-      <body className={`${inter.className} antialiased`}>
-        {/* Skip to Content Link for Accessibility */}
-        <a href="#main-content" className="skip-to-content">
-          Skip to content
-        </a>
-
-        {children}
-
-        {/* JSON-LD Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: PERSONAL_INFO.name,
-              jobTitle: PERSONAL_INFO.title,
-              url: "https://ramasaikiran.com",
-              email: PERSONAL_INFO.email,
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: PERSONAL_INFO.location,
-              },
-              sameAs: [
-                "https://github.com/Ramasaikiran",
-                "https://www.linkedin.com/in/ramasaikiranmedam/",
-              ],
-            }),
-          }}
-        />
-      </body>
-    </html>
-  );
+    return (
+        <html lang="en">
+            <body>
+                <a href="#main-content" className="skip-to-content">
+                    Skip to content
+                </a>
+                {children}
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+                    }}
+                />
+            </body>
+        </html>
+    );
 }

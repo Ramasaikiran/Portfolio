@@ -1,48 +1,30 @@
-"use client";
-
-import { forwardRef, ReactNode } from "react";
-import { HTMLMotionProps, motion } from "framer-motion";
+import { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-interface ButtonProps extends HTMLMotionProps<"button"> {
-    children: ReactNode;
-    variant?: "primary" | "secondary" | "ghost";
-    size?: "sm" | "md" | "lg";
+type Variant = "primary" | "secondary";
+
+const base =
+    "inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 font-display text-base font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50";
+
+const variants: Record<Variant, string> = {
+    primary: "bg-pine text-fog hover:bg-moss",
+    secondary: "border-2 border-pine text-pine hover:bg-pine hover:text-fog",
+};
+
+/** Class string so anchors can look like buttons without nesting interactive elements. */
+export function buttonStyles(variant: Variant = "primary", className?: string) {
+    return cn(base, variants[variant], className);
 }
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ children, variant = "primary", size = "md", className, ...props }, ref) => {
-        const baseStyles =
-            "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2";
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+    variant?: Variant;
+}
 
-        const variants = {
-            primary:
-                "bg-zinc-900 text-white shadow-lg shadow-zinc-500/20 hover:bg-zinc-800 hover:shadow-xl hover:shadow-zinc-500/30 hover:scale-[1.02] active:scale-95",
-            secondary:
-                "border border-purple-300 bg-white/70 text-purple-700 backdrop-blur-md hover:border-purple-400 hover:bg-white/90",
-            ghost: "text-purple-700 hover:bg-purple-100",
-        };
-
-        const sizes = {
-            sm: "px-4 py-2 text-sm",
-            md: "px-6 py-3 text-base",
-            lg: "px-8 py-4 text-lg",
-        };
-
-        return (
-            <motion.button
-                ref={ref}
-                whileHover={{ scale: variant !== "ghost" ? 1.05 : 1 }}
-                whileTap={{ scale: 0.95 }}
-                className={cn(baseStyles, variants[variant], sizes[size], className)}
-                {...props}
-            >
-                {children}
-            </motion.button>
-        );
-    }
-);
-
-Button.displayName = "Button";
-
-export default Button;
+export default function Button({
+    variant = "primary",
+    className,
+    type = "button",
+    ...props
+}: ButtonProps) {
+    return <button type={type} className={buttonStyles(variant, className)} {...props} />;
+}
