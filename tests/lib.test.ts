@@ -3,8 +3,7 @@ import { contactFormSchema } from "@/lib/validations";
 import { escapeHtml } from "@/lib/html";
 import { isRateLimited } from "@/lib/rate-limit";
 import { groupTechStack } from "@/lib/tech-categories";
-import { projectsUsing } from "@/lib/skills";
-import { PROJECTS } from "@/lib/constants";
+import { PROJECTS, SKILLS } from "@/lib/constants";
 
 describe("contactFormSchema", () => {
     it("accepts name and email, message optional", () => {
@@ -57,14 +56,13 @@ describe("groupTechStack", () => {
     });
 });
 
-describe("projectsUsing", () => {
-    it("lists the projects that use a skill", () => {
-        expect(projectsUsing("Razorpay", PROJECTS)).toEqual(["ApplyMate"]);
-        expect(projectsUsing("Java", PROJECTS)).toEqual([]);
-    });
-});
-
 describe("content", () => {
+    it("lists AI tools and no Supabase in skills", () => {
+        const all = SKILLS.flatMap((group) => group.skills);
+        expect(all).toEqual(expect.arrayContaining(["Claude Code", "Codex", "Antigravity"]));
+        expect(all).not.toContain("Supabase");
+    });
+
     it("shows the ApplyMate user count", () => {
         expect(PROJECTS.find((project) => project.id === "applymate")?.highlight).toBe("100+ active users");
     });

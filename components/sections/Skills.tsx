@@ -1,10 +1,9 @@
 import Section from "@/components/ui/Section";
-import { PROJECTS, SKILLS } from "@/lib/constants";
-import { projectsUsing } from "@/lib/skills";
+import { SKILLS } from "@/lib/constants";
 
 export default function Skills() {
     return (
-        <Section id="skills" title="Skills" intro="Where a skill shows up in my projects, it is listed under it.">
+        <Section id="skills" title="Skills">
             <dl>
                 {SKILLS.map((group) => (
                     <div
@@ -13,20 +12,10 @@ export default function Skills() {
                     >
                         <dt className="font-display text-[15px] font-medium text-moss sm:pt-1.5">{group.category}</dt>
                         <dd>
-                            <ul className="flex flex-wrap gap-x-8 gap-y-3">
-                                {group.skills.map((skill) => {
-                                    const usedIn = projectsUsing(skill, PROJECTS);
-                                    return (
-                                        <li key={skill}>
-                                            <span className="font-display text-xl font-semibold tracking-tight">{skill}</span>
-                                            {usedIn.length > 0 && (
-                                                <span className="block font-display text-[13px] text-moss">
-                                                    {usedIn.join(", ")}
-                                                </span>
-                                            )}
-                                        </li>
-                                    );
-                                })}
+                            <ul className="flex flex-wrap gap-x-8 gap-y-2 font-display text-xl font-semibold tracking-tight">
+                                {group.skills.map((skill) => (
+                                    <li key={skill}>{skill}</li>
+                                ))}
                             </ul>
                         </dd>
                     </div>

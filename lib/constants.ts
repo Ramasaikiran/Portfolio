@@ -164,7 +164,11 @@ export const SKILLS: SkillCategory[] = [
     },
     {
         category: "Database",
-        skills: ["SQL", "PostgreSQL", "Supabase"],
+        skills: ["SQL", "PostgreSQL"],
+    },
+    {
+        category: "AI Tools",
+        skills: ["Claude Code", "Codex", "Antigravity"],
     },
     {
         category: "Core CS Concepts",
