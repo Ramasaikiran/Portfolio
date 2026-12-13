@@ -209,7 +209,7 @@ export const WRITING = [
         id: "ai-with-rsk",
         title: "AI With RSK",
         platform: "LinkedIn newsletter",
-        description: "Weekly AI newsletter for students and early-career professionals. 500+ subscribers.",
+        description: "Weekly AI newsletter for students and early-career professionals. 600+ subscribers.",
         url: "https://www.linkedin.com/newsletters/ai-with-rsk-7419336319350370307",
         cta: "Read on LinkedIn",
     },
