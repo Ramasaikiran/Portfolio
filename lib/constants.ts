@@ -41,9 +41,10 @@ export const SOCIAL_LINKS: SocialLink[] = [
  * Navigation Links
  */
 export const NAV_LINKS = [
-    { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
+    { label: "Achievements", href: "#achievements" },
     { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -179,6 +180,16 @@ export const EXPERIENCE: Experience[] = [
 ];
 
 /**
+ * Education
+ */
+export const EDUCATION = {
+    school: PERSONAL_INFO.college,
+    degree: "B.Tech, Computer Science and Engineering",
+    detail: `CGPA ${PERSONAL_INFO.cgpa}`,
+    period: `Class of ${PERSONAL_INFO.graduation}`,
+} as const;
+
+/**
  * Achievements and Certifications
  */
 export const ACHIEVEMENTS: Achievement[] = [
@@ -204,22 +215,3 @@ export const ACHIEVEMENTS: Achievement[] = [
         description: "Java Full-Stack Certification, Wipro TalentNext",
     },
 ];
-
-/**
- * Color Palette (Antigravity Theme)
- */
-export const COLORS = {
-    background: {
-        start: "#0f172a", // Midnight Blue
-        end: "#7c3aed", // Violet
-    },
-    glass: {
-        background: "rgba(255, 255, 255, 0.1)",
-        border: "rgba(255, 255, 255, 0.2)",
-    },
-    accent: {
-        primary: "#7c3aed", // Violet
-        secondary: "#a78bfa", // Light Purple
-        glow: "#c4b5fd", // Lighter Purple for glows
-    },
-} as const;

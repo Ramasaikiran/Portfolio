@@ -18,18 +18,6 @@ export interface Project {
 }
 
 /**
- * Lab experiment type
- */
-export interface LabExperiment {
-    id: string;
-    title: string;
-    description: string;
-    tags: string[];
-    github?: string;
-    demo?: string;
-}
-
-/**
  * Skill category type
  */
 export interface SkillCategory {
@@ -67,13 +55,4 @@ export interface SocialLink {
     name: string;
     url: string;
     icon: string;
-}
-
-/**
- * Contact form data
- */
-export interface ContactFormData {
-    name: string;
-    email: string;
-    message: string;
 }

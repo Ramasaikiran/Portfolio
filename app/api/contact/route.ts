@@ -1,50 +1,64 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { contactFormSchema } from "@/lib/validations";
 
-export async function POST(request: NextRequest) {
+const escapeHtml = (value: string) =>
+    value.replace(/[&<>"']/g, (char) => {
+        const map: Record<string, string> = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+        };
+        return map[char];
+    });
+
+export async function POST(request: Request) {
+    let body: unknown;
     try {
-        const body = await request.json();
-
-        // Validate the request body
-        const validatedData = contactFormSchema.parse(body);
-
-        // In production, you would send an email here using a service like:
-        // - Resend (resend.com)
-        // - SendGrid
-        // - Amazon SES
-        // - Nodemailer with SMTP
-
-        // For now, we'll just log it and return success
-        console.log("Contact form submission:", validatedData);
-
-        // Simulate email sending delay
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-
-        // TODO: Replace this with actual email sending logic
-        // Example with Resend:
-        // import { Resend } from 'resend';
-        // const resend = new Resend(process.env.RESEND_API_KEY);
-        // await resend.emails.send({
-        //   from: 'portfolio@yourdomain.com',
-        //   to: 'ramasaikiranm@gmail.com',
-        //   subject: `Portfolio Contact: ${validatedData.name}`,
-        //   html: `
-        //     <p><strong>From:</strong> ${validatedData.name}</p>
-        //     <p><strong>Email:</strong> ${validatedData.email}</p>
-        //     <p><strong>Message:</strong></p>
-        //     <p>${validatedData.message}</p>
-        //   `,
-        // });
-
-        return NextResponse.json(
-            { message: "Message sent successfully" },
-            { status: 200 }
-        );
-    } catch (error) {
-        console.error("Contact form error:", error);
-        return NextResponse.json(
-            { error: "Failed to send message" },
-            { status: 500 }
-        );
+        body = await request.json();
+    } catch {
+        return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
     }
+
+    const parsed = contactFormSchema.safeParse(body);
+    if (!parsed.success) {
+        return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
+    }
+
+    const { name, email, website } = parsed.data;
+
+    // Honeypot filled: pretend success so bots learn nothing.
+    if (website) return NextResponse.json({ ok: true });
+
+    const apiKey = process.env.RESEND_API_KEY;
+    const to = process.env.CONTACT_TO_EMAIL;
+
+    // Fail loudly instead of telling a visitor their message was sent when it was not.
+    if (!apiKey || !to) {
+        console.error("Contact form is not configured: set RESEND_API_KEY and CONTACT_TO_EMAIL.");
+        return NextResponse.json({ error: "Contact form is not configured" }, { status: 503 });
+    }
+
+    const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            from: process.env.CONTACT_FROM_EMAIL ?? "Portfolio <onboarding@resend.dev>",
+            to: [to],
+            reply_to: email,
+            subject: `Portfolio contact: ${name}`,
+            html: `<p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p>`,
+        }),
+    });
+
+    if (!response.ok) {
+        console.error("Resend request failed with status", response.status);
+        return NextResponse.json({ error: "Failed to send message" }, { status: 502 });
+    }
+
+    return NextResponse.json({ ok: true });
 }
