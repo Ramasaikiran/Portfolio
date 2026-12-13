@@ -11,7 +11,7 @@ export const PERSONAL_INFO = {
     email: "ramasaikiranm@gmail.com",
     location: "Hyderabad, India",
     college: "ACE Engineering College",
-    cgpa: "8.35",
+    cgpa: "8.45",
     graduation: "2026",
     resumeUrl: "/resume.pdf",
 } as const;
