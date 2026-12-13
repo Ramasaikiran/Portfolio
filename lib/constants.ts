@@ -13,6 +13,8 @@ export const PERSONAL_INFO = {
     college: "ACE Engineering College",
     cgpa: "8.45",
     graduation: "2026",
+    summary:
+        "Computer Science graduate who ships. I build and deploy full-stack products solo. ApplyMate, my job application platform, has 100+ active users. At Swecha I cut production hallucination risk by 15%.",
     resumeUrl: "/resume.pdf",
 } as const;
 
@@ -35,6 +37,11 @@ export const SOCIAL_LINKS: SocialLink[] = [
         url: "mailto:ramasaikiranm@gmail.com",
         icon: "mail",
     },
+    {
+        name: "Substack",
+        url: "https://substack.com/@kiran9588",
+        icon: "rss",
+    },
 ];
 
 /**
@@ -45,6 +52,7 @@ export const NAV_LINKS = [
     { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
     { label: "Achievements", href: "#achievements" },
+    { label: "Writing", href: "#writing" },
     { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -131,6 +139,10 @@ export const PROJECTS: Project[] = [
         ],
         github: "https://github.com/Ramasaikiran/applymate",
         liveUrl: "https://applymate.in/",
+        highlight: "100+ active users",
+        metrics: [
+            { label: "Active users", value: "100+" },
+        ],
     },
 ];
 
@@ -140,7 +152,7 @@ export const PROJECTS: Project[] = [
 export const SKILLS: SkillCategory[] = [
     {
         category: "Frontend",
-        skills: ["React", "TypeScript", "JavaScript"],
+        skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind"],
     },
     {
         category: "Programming Language",
@@ -152,7 +164,7 @@ export const SKILLS: SkillCategory[] = [
     },
     {
         category: "Database",
-        skills: ["SQL"],
+        skills: ["SQL", "PostgreSQL", "Supabase"],
     },
     {
         category: "Core CS Concepts",
@@ -188,6 +200,28 @@ export const EDUCATION = {
     detail: `CGPA ${PERSONAL_INFO.cgpa}`,
     period: `Class of ${PERSONAL_INFO.graduation}`,
 } as const;
+
+/**
+ * Writing
+ */
+export const WRITING = [
+    {
+        id: "ai-with-rsk",
+        title: "AI With RSK",
+        platform: "LinkedIn newsletter",
+        description: "Weekly AI newsletter for students and early-career professionals. 500+ subscribers.",
+        url: "https://www.linkedin.com/newsletters/ai-with-rsk-7419336319350370307",
+        cta: "Read on LinkedIn",
+    },
+    {
+        id: "substack",
+        title: "Kiran on Substack",
+        platform: "Substack",
+        description: "Longer posts on what I build and learn.",
+        url: "https://substack.com/@kiran9588",
+        cta: "Read on Substack",
+    },
+] as const;
 
 /**
  * Achievements and Certifications

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, PERSONAL_INFO } from "@/lib/constants";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 export default function SiteHeader() {
@@ -38,13 +39,13 @@ export default function SiteHeader() {
     const firstAndLast = `${PERSONAL_INFO.name.split(" ")[0]} ${PERSONAL_INFO.name.split(" ").at(-1)}`;
 
     return (
-        <header className="sticky top-0 z-50 border-b border-line bg-fog/90 backdrop-blur">
+        <header role="banner" className="sticky top-0 z-50 border-b border-line bg-fog/90 backdrop-blur">
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
                 <a href="#top" className="font-display text-lg font-bold tracking-tight">
                     {firstAndLast}
                 </a>
 
-                <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+                <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
                     {NAV_LINKS.map((link) => {
                         const isActive = active === link.href.slice(1);
                         return (
@@ -68,22 +69,26 @@ export default function SiteHeader() {
                     >
                         Resume
                     </a>
+                    <ThemeToggle />
                 </nav>
 
-                <button
-                    type="button"
-                    onClick={() => setOpen((value) => !value)}
-                    aria-expanded={open}
-                    aria-controls="mobile-menu"
-                    aria-label={open ? "Close menu" : "Open menu"}
-                    className="-mr-2 p-2 md:hidden"
-                >
-                    {open ? <X size={24} /> : <Menu size={24} />}
-                </button>
+                <div className="-mr-2 flex items-center lg:hidden">
+                    <ThemeToggle />
+                    <button
+                        type="button"
+                        onClick={() => setOpen((value) => !value)}
+                        aria-expanded={open}
+                        aria-controls="mobile-menu"
+                        aria-label={open ? "Close menu" : "Open menu"}
+                        className="p-2"
+                    >
+                        {open ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                </div>
             </div>
 
             {open && (
-                <nav id="mobile-menu" aria-label="Primary" className="border-t border-line bg-fog md:hidden">
+                <nav id="mobile-menu" aria-label="Primary" className="border-t border-line bg-fog lg:hidden">
                     <ul className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
                         {NAV_LINKS.map((link) => (
                             <li key={link.href}>

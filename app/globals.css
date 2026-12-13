@@ -7,9 +7,61 @@
   --color-line: #bccac2;
   --color-cobalt: #2446e8;
   --color-live: #1fb968;
+  --color-danger: #9b1c1c;
 
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Newsreader Variable", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-fog: #0d1914;
+  --color-pine: #e6ece8;
+  --color-moss: #9db9ab;
+  --color-line: #2a4036;
+  --color-cobalt: #8fa3ff;
+  --color-live: #34d27f;
+  --color-danger: #ff8a80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-fog: #0d1914;
+    --color-pine: #e6ece8;
+    --color-moss: #9db9ab;
+    --color-line: #2a4036;
+    --color-cobalt: #8fa3ff;
+    --color-live: #34d27f;
+    --color-danger: #ff8a80;
+  }
+}
+
+/* Theme toggle shows the icon for the theme you would switch to. */
+.icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) .icon-moon {
+    display: none;
+  }
 }
 
 html {
@@ -114,5 +166,42 @@ body {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print: plain black on white, case studies open, no site chrome. */
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    --color-fog: #ffffff;
+    --color-pine: #000000;
+    --color-moss: #333333;
+    --color-line: #bbbbbb;
+    --color-cobalt: #000000;
+  }
+
+  header[role="banner"],
+  .skip-to-content,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .case-panel {
+    grid-template-rows: 1fr !important;
+  }
+
+  .rise {
+    animation: none;
+  }
+
+  section {
+    break-inside: avoid-page;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
   }
 }

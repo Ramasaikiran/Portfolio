@@ -24,14 +24,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                     aria-describedby={error ? errorId : undefined}
                     className={cn(
                         "w-full rounded-sm border-2 border-pine bg-transparent px-4 py-3 text-pine placeholder:text-moss/70",
-                        "transition-colors duration-150 focus:bg-white/50",
-                        error && "border-red-700",
+                        "transition-colors duration-150 focus:bg-pine/5",
+                        error && "border-danger",
                         className
                     )}
                     {...props}
                 />
                 {error && (
-                    <p id={errorId} className="mt-1.5 font-display text-sm text-red-800" role="alert">
+                    <p id={errorId} className="mt-1.5 font-display text-sm text-danger" role="alert">
                         {error}
                     </p>
                 )}

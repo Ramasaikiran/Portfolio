@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/newsreader";
 import "./globals.css";
@@ -42,8 +43,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#e6ece8",
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#e6ece8" },
+        { media: "(prefers-color-scheme: dark)", color: "#0d1914" },
+    ],
 };
+
+// Applies a saved theme before first paint so there is no flash. Without a saved choice, CSS follows the system.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 const jsonLd = {
     "@context": "https://schema.org",
@@ -62,12 +69,16 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+            </head>
             <body>
                 <a href="#main-content" className="skip-to-content">
                     Skip to content
                 </a>
                 {children}
+                <Analytics />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

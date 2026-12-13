@@ -38,6 +38,11 @@ export default function ProjectRow({ project }: { project: Project }) {
 
             <div className="md:col-span-8">
                 <p className="max-w-[60ch]">{project.description}</p>
+                {project.highlight && (
+                    <p className="mt-4 border-l-4 border-live pl-3 font-display text-lg font-bold tracking-tight">
+                        {project.highlight}
+                    </p>
+                )}
                 <p className="mt-3 font-display text-[15px] font-medium text-moss">
                     {project.techStack.join(", ")}
                 </p>
@@ -64,7 +69,7 @@ export default function ProjectRow({ project }: { project: Project }) {
                     aria-labelledby={buttonId}
                     inert={!open}
                     className={cn(
-                        "grid transition-[grid-template-rows] duration-300 ease-out",
+                        "case-panel grid transition-[grid-template-rows] duration-300 ease-out",
                         open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                     )}
                 >

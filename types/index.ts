@@ -15,6 +15,8 @@ export interface Project {
         value: string;
     }[];
     image?: string;
+    /** One-line proof point shown on the project row. */
+    highlight?: string;
 }
 
 /**

@@ -2,9 +2,12 @@ import Image from "next/image";
 import { Download, Github, Linkedin } from "lucide-react";
 import { buttonStyles } from "@/components/ui/Button";
 import { PERSONAL_INFO, PROJECTS, SOCIAL_LINKS } from "@/lib/constants";
+import portrait from "@/public/profile.jpg";
 
 const linkStyle =
     "inline-flex items-center gap-2 font-display font-medium underline decoration-line decoration-2 underline-offset-4 hover:decoration-cobalt";
+
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function Hero() {
     const words = PERSONAL_INFO.name.split(" ");
@@ -12,12 +15,27 @@ export default function Hero() {
     const github = SOCIAL_LINKS.find((link) => link.icon === "github");
     const linkedin = SOCIAL_LINKS.find((link) => link.icon === "linkedin");
     const live = PROJECTS.filter((project) => project.liveUrl);
+    const alt = `Portrait of ${PERSONAL_INFO.name}`;
 
     return (
-        <section id="top" className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-20">
+        <section id="top" className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-20">
+            {/* Small portrait on phones so a face sits next to the name above the fold. */}
+            <div className="rise mb-6 md:hidden" style={delay(0)}>
+                <div className="relative h-24 w-24 overflow-hidden rounded-sm border-2 border-pine bg-line">
+                    <Image
+                        src={portrait}
+                        alt={alt}
+                        placeholder="blur"
+                        sizes="96px"
+                        className="object-cover object-top"
+                        fill
+                    />
+                </div>
+            </div>
+
             <h1 className="font-display text-[clamp(3.25rem,10.5vw,7.75rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
                 {lines.map((line, index) => (
-                    <span key={line} className="rise block" style={{ "--d": `${index * 110}ms` } as React.CSSProperties}>
+                    <span key={line} className="rise block" style={delay(index * 110)}>
                         {line}
                     </span>
                 ))}
@@ -27,21 +45,15 @@ export default function Hero() {
                 <div className="md:col-span-8">
                     <p
                         className="rise max-w-2xl font-display text-2xl font-medium leading-snug tracking-tight sm:text-3xl"
-                        style={{ "--d": "260ms" } as React.CSSProperties}
+                        style={delay(260)}
                     >
                         {PERSONAL_INFO.tagline}
                     </p>
-                    <p
-                        className="rise mt-5 max-w-[62ch] text-moss"
-                        style={{ "--d": "340ms" } as React.CSSProperties}
-                    >
-                        {PERSONAL_INFO.bio}
+                    <p className="rise mt-5 max-w-[56ch] text-moss" style={delay(340)}>
+                        {PERSONAL_INFO.summary}
                     </p>
 
-                    <div
-                        className="rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-4"
-                        style={{ "--d": "420ms" } as React.CSSProperties}
-                    >
+                    <div className="rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={delay(420)}>
                         <a
                             href={PERSONAL_INFO.resumeUrl}
                             download="Rama_Sai_Kiran_Medam_Resume.pdf"
@@ -69,7 +81,7 @@ export default function Hero() {
 
                     <div
                         className="rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5 font-display text-[15px]"
-                        style={{ "--d": "500ms" } as React.CSSProperties}
+                        style={delay(500)}
                     >
                         <span className="font-medium text-moss">Live now</span>
                         <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -90,14 +102,14 @@ export default function Hero() {
                     </div>
                 </div>
 
-                <div className="rise md:col-span-4" style={{ "--d": "200ms" } as React.CSSProperties}>
-                    <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-sm border-2 border-pine bg-line md:max-w-none">
+                <div className="rise hidden md:col-span-4 md:block" style={delay(200)}>
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border-2 border-pine bg-line">
                         <Image
-                            src="/profile.jpg"
-                            alt={`Portrait of ${PERSONAL_INFO.name}`}
+                            src={portrait}
+                            alt={alt}
+                            placeholder="blur"
                             fill
-                            priority
-                            sizes="(min-width: 768px) 30vw, 24rem"
+                            sizes="(min-width: 768px) 30vw, 1px"
                             className="object-cover object-top"
                         />
                     </div>

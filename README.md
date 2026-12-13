@@ -9,6 +9,8 @@ Personal portfolio of Rama Sai Kiran Medam. Single-page site built with Next.js 
 - Fonts: Bricolage Grotesque and Newsreader, self-hosted via Fontsource
 - react-hook-form + zod for the contact form
 - Resend for contact email delivery
+- Vitest for unit tests, Vercel Analytics for page views
+- Light and dark themes (follows the system, saved choice wins)
 
 ## Run locally
 
@@ -28,6 +30,8 @@ Open http://localhost:3000.
 | `npm run build` | Production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
+| `npm run typecheck` | Type-check without emitting |
+| `npm test` | Run unit tests (Vitest) |
 
 ## Environment variables
 

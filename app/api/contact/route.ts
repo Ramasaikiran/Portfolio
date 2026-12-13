@@ -1,17 +1,7 @@
 import { NextResponse } from "next/server";
 import { contactFormSchema } from "@/lib/validations";
-
-const escapeHtml = (value: string) =>
-    value.replace(/[&<>"']/g, (char) => {
-        const map: Record<string, string> = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;",
-        };
-        return map[char];
-    });
+import { escapeHtml } from "@/lib/html";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
     let body: unknown;
@@ -26,10 +16,15 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 400 });
     }
 
-    const { name, email, website } = parsed.data;
+    const { name, email, message, website } = parsed.data;
 
     // Honeypot filled: pretend success so bots learn nothing.
     if (website) return NextResponse.json({ ok: true });
+
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    if (isRateLimited(ip)) {
+        return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+    }
 
     const apiKey = process.env.RESEND_API_KEY;
     const to = process.env.CONTACT_TO_EMAIL;
@@ -51,7 +46,10 @@ export async function POST(request: Request) {
             to: [to],
             reply_to: email,
             subject: `Portfolio contact: ${name}`,
-            html: `<p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p>`,
+            html:
+                `<p><strong>Name:</strong> ${escapeHtml(name)}</p>` +
+                `<p><strong>Email:</strong> ${escapeHtml(email)}</p>` +
+                (message ? `<p><strong>Message:</strong></p><p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>` : ""),
         }),
     });
 
